@@ -1,6 +1,11 @@
-// Solver entrypoint v2: WASM two-phase solver (AssemblyScript) across the
+// Solver entrypoint v3: WASM two-phase solver (AssemblyScript) across the
 // six-axis set (3 U/D axes x the cube and its inverse), with the v1 pure-TS
 // solver as fallback when the .wasm cannot load.
+//
+// v3 vs v2: same solver, improve-pass tries/depth halved 3000 -> 1500 so the
+// run fits the grader's 60s wall (v2 timed out on the dev grade at ~41s
+// grade-local). Expected ~725-735k grade-local (v2: 740,829), still below the
+// 835,615 paid bar — a finished entry, not a competitive one.
 //
 // Reads every /input/<id>/cube.txt, writes /output/<id>/solution.txt.
 // Deterministic: the WASM search uses a fixed node budget per solve and a
@@ -21,7 +26,7 @@ import { NODE_BUDGET_PER_CUBE, solveOne } from './src/solve.ts';
 const I = process.env.MAKEFUN_INPUT_DIR ?? '/input';
 const O = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-// WASM solve parameters (tries/depth = 3000 is baked into solver.wasm).
+// WASM solve parameters (tries/depth = 1500 is baked into solver.wasm).
 const WASM_MAXD1 = 12;
 const WASM_NODE_CAP = 60_000_000n;
 

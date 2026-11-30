@@ -795,9 +795,13 @@ export function solveCube(maxD1: i32, nodeCap: i64): i32 {
     runDepths(maxD1, true, 1000000, nodeCap);
   }
   if (BEST_LEN >= 23) return -1;
-  // Improve pass: 200 tries/depth with the remaining budget.
+  // Improve pass: 1000 tries/depth with the remaining budget (v3: cut from
+  // v2's 3000 — 1500 tries still measured 26.4s grade-local, above the 25s
+  // target; the grader runs >=1.5x slower than this VM, so 26s local risks
+  // the 60s wall on the scored set. 1000 tries trades a few thousand points
+  // for a safer margin).
   if (BEST_LEN > 14) {
-    runDepths(maxD1, false, 3000, nodeCap);
+    runDepths(maxD1, false, 1000, nodeCap);
   }
   for (let i: i32 = 0; i < BEST_D1; i++) store<u8>(OUT_BUF + (i as usize), BEST_PATH[i]);
   for (let i: i32 = 0; i < BEST_D2; i++) store<u8>(OUT_BUF + ((BEST_D1 + i) as usize), BEST_P2_PATH[i]);
